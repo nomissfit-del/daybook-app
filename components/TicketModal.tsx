@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Ticket, Subtask, TicketStatus, TicketPriority } from '@/lib/types'
+import LinkText, { hasLink } from './LinkText'
 
 const STATUS_LABELS: Record<TicketStatus, string> = {
   todo: 'To Do',
@@ -245,6 +246,11 @@ export default function TicketModal({
               onChange={e => update({ description: e.target.value })}
               onBlur={() => dirty && handleSave()}
             />
+            {ticket.description && hasLink(ticket.description) && (
+              <p className="text-sm text-ink mt-2 whitespace-pre-line break-words">
+                <LinkText text={ticket.description} />
+              </p>
+            )}
           </div>
 
           {/* Subtasks */}
@@ -277,7 +283,7 @@ export default function TicketModal({
                       )}
                     </button>
                     <span className={`text-sm flex-1 font-mono ${st.done ? 'line-through text-muted' : 'text-ink'}`}>
-                      {st.title}
+                      <LinkText text={st.title} />
                     </span>
                     <button
                       onClick={() => deleteSubtask(st.id)}

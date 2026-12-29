@@ -74,7 +74,7 @@ export default function KanbanBoard({
       for (const row of data) {
         const { ticket_subtasks, ...ticket } = row
         ts.push(ticket as Ticket)
-        ss[ticket.id] = (ticket_subtasks as Subtask[]) ?? []
+        ss[ticket.id] = ((ticket_subtasks as Subtask[]) ?? []).sort((a, b) => a.sort_order - b.sort_order)
       }
       setTickets(ts)
       setSubtasks(ss)

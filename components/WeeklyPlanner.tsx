@@ -163,12 +163,12 @@ export default function WeeklyPlanner({ userId, dashboard }: { userId: string; d
     }
 
     // Only show habits that existed during this week:
-    // created before the week ends AND (not archived OR archived after the week started)
+    // created before the week ends AND (not archived OR archived after the week ended)
     const weekEnd = toDateStr(addWeeks(weekStart, 1))
     const allHabits: Habit[] = habitsRes.data ?? []
     const visibleHabits = allHabits.filter(h => {
       const createdBefore = h.created_at.slice(0, 10) < weekEnd
-      const notYetArchived = !h.archived_at || h.archived_at.slice(0, 10) >= weekKey
+      const notYetArchived = !h.archived_at || h.archived_at.slice(0, 10) >= weekEnd
       return createdBefore && notYetArchived
     })
     setHabits(visibleHabits)
